@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I'm Really Sorry 💔</title>
+    
+    <!-- Google Fonts for aesthetic typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Patrick+Hand&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- CSS Variables & Reset --- */
+        :root {
+            --primary-gradient: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+            --glass-bg: rgba(255, 255, 255, 0.25);
+            --glass-border: rgba(255, 255, 255, 0.5);
+            --text-color: #4a4a4a;
+            --accent-color: #ff6b6b;
+            --button-forgive: #6a11cb;
+            --button-forgive-grad: linear-gradient(to right, #6a11cb 0%, #2575fc 100%);
+            --button-angry: #ff4757;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--primary-gradient);
+            height: 100vh;
+            overflow: hidden; /* Prevent scrollbars during animations */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* --- Background Animated Particles --- */
+        .background-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            bottom: -50px;
+            background-color: rgba(255, 255, 255, 0.6);
+            border-radius: 50%;
+            animation: floatUp linear infinite;
+        }
+
+        .particle::after {
+            /* Create a heart shape for particles using pseudo-elements */
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: inherit;
+            border-radius: 50%;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* --- Glassmorphism Card --- */
+        .card {
+            position: relative;
+            z-index: 10;
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 2.5rem;
+            width: 90%;
+            max-width: 500px;
+            text-align: center;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* --- Typography --- */
+        h1 {
+            font-family: 'Patrick Hand', cursive; /* Playful, handwritten feel */
+            font-size: 3rem;
+            color: #d63031;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 0px rgba(255, 255, 255, 0.5);
+            animation: heartbeat 2s infinite;
+        }
+
+        .quote {
+            font-style: italic;
+            font-size: 0.9rem;
+            color: #636e72;
+            margin-bottom: 1.5rem;
+            opacity: 0.8;
+        }
+
+        .message {
+            font-size: 1.1rem;
+            color: var(--text-color);
+            line-height: 1.6;
+            margin-bottom: 2rem;
+            min-height: 80px; /* Preserve space for typing text */
+        }
+
+        /* Cursor for typing effect */
+        .typing-cursor::after {
+            content: '|';
+            animation: blink 1s step-start infinite;
+        }
+
+        /* --- Buttons --- */
+        .button-group {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        button {
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        .btn-forgive {
+            background: var(--button-forgive-grad);
+            color: white;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-forgive:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(106, 17, 203, 0.4);
+        }
+
+        .btn-angry {
+            background: white;
+            color: var(--button-angry);
+            width: 80%;
+            border: 2px solid var(--button-angry);
+        }
+
+        .btn-angry:hover {
+            background: #ffebeb;
+        }
+
+        /* --- Interactive Elements --- */
+        /* Floating Emojis Container */
+        #floating-emojis {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .floating-emoji {
+            position: absolute;
+            font-size: 2rem;
+            animation: riseAndFade 3s ease-out forwards;
+        }
+
+        /* Music Toggle */
+        .music-toggle {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255,255,255,0.5);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            z-index: 100;
+            font-size: 1.5rem;
+            transition: transform 0.2s;
+        }
+        
+        .music-toggle:hover {
+            transform: scale(1.1);
+            background: rgba(255,255,255,0.8);
+        }
+
+        /* Success Popup */
+        .popup-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.4);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+
+        .popup-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .popup-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            transform: scale(0.8);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            max-width: 90%;
+        }
+
+        .popup-overlay.active .popup-card {
+            transform: scale(1);
+        }
+
+        .popup-card h2 {
+            font-family: 'Patrick Hand', cursive;
+            font-size: 2.5rem;
+            color: #6a11cb;
+            margin-bottom: 0.5rem;
+        }
+
+        .popup-card p {
+            font-size: 1.2rem;
+            color: #555;
+        }
+
+        /* Canvas for Confetti */
+        #confetti-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+        }
+
+        /* --- Animations --- */
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            15% { transform: scale(1.15); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.15); }
+            60% { transform: scale(1); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+
+        @keyframes riseAndFade {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(-150px) scale(1.5); opacity: 0; }
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            h1 { font-size: 2.2rem; }
+            .card { padding: 1.5rem; width: 85%; }
+            .button-group { width: 100%; }
+            .btn-forgive, .btn-angry { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Audio Element (Royalty Free Soft Piano) -->
+    <!-- Note: Browsers require user interaction before playing audio -->
+    <audio id="bg-music" loop>
+        <source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=relaxed-vlog-night-street-131746.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <!-- Background Music Toggle -->
+    <button class="music-toggle" id="music-btn" aria-label="Toggle Music">
+        🎵
+    </button>
+
+    <!-- Animated Background -->
+    <div class="background-container" id="bg-container">
+        <!-- Particles generated by JS -->
+    </div>
+
+    <!-- Floating Emoji Container -->
+    <div id="floating-emojis"></div>
+
+    <!-- Confetti Canvas -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Main Card -->
+    <main class="card">
+        <header>
+            <h1>I’m Really Sorry 💔</h1>
+        </header>
+        
+        <div class="quote">
+            "True friendship is not about being inseparable, it's about being separated and knowing nothing will change."
+        </div>
+
+        <article class="message">
+            <span id="typewriter-text"></span><span class="typing-cursor"></span>
+        </article>
+
+        <div class="button-group">
+            <button class="btn-forgive" id="forgiveBtn"> clcik if u Forgive Me 😊</button>
+            <button class="btn-angry" id="angryBtn">cllick if u Still Angry 😢</button>
+        </div>
+    </main>
+
+    <!-- Success Popup -->
+    <div class="popup-overlay" id="popup">
+        <div class="popup-card">
+            <h2>Yay! ❤️</h2>
+            <p>Thank you for being the best friend ever!</p>
+            <br>
+            <button class="btn-forgive" onclick="closePopup()">Close</button>
+        </div>
+    </div>
+
+    <script>
+        /* --- 1. Typewriter Animation --- */
+        const messageText = "I know I messed up, and I feel terrible about it. You mean the world to me, and I hate being on bad terms with my best friend. Can we start over?";
+        const typeWriterElement = document.getElementById('typewriter-text');
+        let charIndex = 0;
+
+        function typeWriter() {
+            if (charIndex < messageText.length) {
+                typeWriterElement.innerHTML += messageText.charAt(charIndex);
+                charIndex++;
+                setTimeout(typeWriter, 40); // Speed of typing
+            } else {
+                document.querySelector('.typing-cursor').style.display = 'none';
+            }
+        }
+
+        // Start typing when page loads
+        window.addEventListener('load', () => {
+            setTimeout(typeWriter, 500); // Small delay before typing starts
+        });
+
+        /* --- 2. Background Floating Hearts --- */
+        function createFloatingHearts() {
+            const container = document.getElementById('bg-container');
+            const heartCount = 20; // Number of background particles
+
+            for (let i = 0; i < heartCount; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('particle');
+                
+                // Random positioning and sizing
+                const size = Math.random() * 20 + 10; // 10px to 30px
+                heart.style.width = `${size}px`;
+                heart.style.height = `${size}px`;
+                heart.style.left = `${Math.random() * 100}%`;
+                
+                // Random animation duration and delay
+                heart.style.animationDuration = `${Math.random() * 5 + 5}s`; // 5-10s
+                heart.style.animationDelay = `${Math.random() * 5}s`;
+                
+                container.appendChild(heart);
+            }
+        }
+        createFloatingHearts();
+
+        /* --- 3. Interactive "Still Angry" Button --- */
+        const angryBtn = document.getElementById('angryBtn');
+        let isMoving = false;
+
+        angryBtn.addEventListener('mouseover', moveButton);
+        angryBtn.addEventListener('touchstart', moveButton); // For mobile
+
+        function moveButton() {
+            if (window.innerWidth < 600) return; // Disable movement on very small screens for UX
+            
+            const x = Math.random() * (window.innerWidth - angryBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - angryBtn.offsetHeight);
+            
+            // Fix position to 'absolute' relative to body to move anywhere
+            angryBtn.style.position = 'fixed';
+            angryBtn.style.left = `${x}px`;
+            angryBtn.style.top = `${y}px`;
+            angryBtn.style.zIndex = '100';
+            
+            // Add a shake effect via sound/visual feedback logic if desired, 
+            // but movement is the main feedback here.
+        }
+
+        /* --- 4. Forgiveness & Confetti --- */
+        const forgiveBtn = document.getElementById('forgiveBtn');
+        const popup = document.getElementById('popup');
+        const confettiCanvas = document.getElementById('confetti-canvas');
+        const ctx = confettiCanvas.getContext('2d');
+
+        forgiveBtn.addEventListener('click', () => {
+            // Show Popup
+            popup.classList.add('active');
+            
+            // Trigger Confetti
+            startConfetti();
+            
+            // Spawn lots of happy emojis
+            spawnFloatingEmojis('❤️', 10);
+            spawnFloatingEmojis('✨', 10);
+        });
+
+        function closePopup() {
+            popup.classList.remove('active');
+        }
+
+        /* --- 5. Floating Emojis on Interaction --- */
+        function spawnFloatingEmojis(emoji, count) {
+            const container = document.getElementById('floating-emojis');
+            const rect = forgiveBtn.getBoundingClientRect();
+            
+            // Center of button
+            const originX = rect.left + rect.width / 2;
+            const originY = rect.top;
+
+            for (let i = 0; i < count; i++) {
+                const el = document.createElement('div');
+                el.classList.add('floating-emoji');
+                el.innerText = emoji;
+                
+                // Random spread
+                const randomX = (Math.random() - 0.5) * 200;
+                el.style.left = `${originX + randomX}px`;
+                el.style.top = `${originY}px`;
+                
+                container.appendChild(el);
+                
+                // Remove from DOM after animation
+                setTimeout(() => el.remove(), 3000);
+            }
+        }
+
+        /* --- 6. Confetti Logic (Simple Canvas Implementation) --- */
+        let confettiParticles = [];
+        const colors = ['#ff9a9e', '#fad0c4', '#a18cd1', '#fbc2eb', '#8fd3f4'];
+
+        function startConfetti() {
+            confettiCanvas.width = window.innerWidth;
+            confettiCanvas.height = window.innerHeight;
+            
+            for (let i = 0; i < 150; i++) {
+                confettiParticles.push({
+                    x: window.innerWidth / 2, // Start from center
+                    y: window.innerHeight / 2,
+                    w: Math.random() * 10 + 5,
+                    h: Math.random() * 5 + 5,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    vx: (Math.random() - 0.5) * 20,
+                    vy: (Math.random() - 0.5) * 20 - 5, // Upward bias
+                    gravity: 0.2,
+                    rotation: Math.random() * 360,
+                    rotationSpeed: (Math.random() - 0.5) * 10
+                });
+            }
+            animateConfetti();
+        }
+
+        function animateConfetti() {
+            if (confettiParticles.length === 0) return;
+            
+            ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+            
+            confettiParticles.forEach((p, index) => {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += p.gravity;
+                p.rotation += p.rotationSpeed;
+                
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate((p.rotation * Math.PI) / 180);
+                ctx.fillStyle = p.color;
+                ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                ctx.restore();
+                
+                // Remove particles off-screen
+                if (p.y > window.innerHeight) {
+                    confettiParticles.splice(index, 1);
+                }
+            });
+            
+            requestAnimationFrame(animateConfetti);
+        }
+
+        /* --- 7. Background Music Toggle --- */
+        const musicBtn = document.getElementById('music-btn');
+        const bgMusic = document.getElementById('bg-music');
+        let isPlaying = false;
+
+        musicBtn.addEventListener('click', () => {
+            if (isPlaying) {
+                bgMusic.pause();
+                musicBtn.innerText = '🎵'; // Empty note
+                musicBtn.style.background = 'rgba(255,255,255,0.5)';
+            } else {
+                bgMusic.play().catch(e => {
+                    console.log("Audio play failed (user interaction needed first): ", e);
+                    alert("Please interact with the page first to play audio!");
+                });
+                musicBtn.innerText = '🔊'; // Sound waves
+                musicBtn.style.background = '#a18cd1';
+            }
+            isPlaying = !isPlaying;
+        });
+
+        // Resize canvas on window resize
+        window.addEventListener('resize', () => {
+            confettiCanvas.width = window.innerWidth;
+            confettiCanvas.height = window.innerHeight;
+        });
+
+    </script>
+</body>
+</html>
